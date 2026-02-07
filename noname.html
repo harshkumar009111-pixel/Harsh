@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Anushka 🌹</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #f857a6, #ff5858);
+  color: #fff;
+  overflow: hidden;
+}
+
+/* Floating hearts */
+.emoji {
+  position: fixed;
+  bottom: -40px;
+  font-size: 18px;
+  opacity: 0.6;
+  animation: rise 9s linear infinite;
+}
+@keyframes rise {
+  to { transform: translateY(-120vh); opacity: 0; }
+}
+
+/* Lock */
+.lock {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.lock-box {
+  background: rgba(255,255,255,0.15);
+  padding: 36px;
+  border-radius: 22px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+}
+input {
+  padding: 12px;
+  border-radius: 22px;
+  border: none;
+  text-align: center;
+}
+button {
+  margin-top: 18px;
+  padding: 12px 28px;
+  border-radius: 28px;
+  border: none;
+  background: #fff;
+  color: #ff4f7a;
+  cursor: pointer;
+  transition: 0.3s;
+}
+button:hover { transform: scale(1.05); }
+
+/* Sections */
+.section {
+  display: none;
+  height: 100vh;
+  padding: 28px;
+  text-align: center;
+}
+.section.active {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  animation: fade 1.2s ease;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Letter */
+.letter-box {
+  display: none;
+  margin-top: 20px;
+  background: rgba(255,255,255,0.12);
+  padding: 26px;
+  border-radius: 20px;
+  max-width: 700px;
+  backdrop-filter: blur(6px);
+}
+.letter {
+  font-family: 'Great Vibes', cursive;
+  font-size: 28px;
+  line-height: 1.7;
+  text-align: left;
+  white-space: pre-line;
+}
+
+/* Images */
+img {
+  max-width: 260px;
+  border-radius: 18px;
+  box-shadow: 0 14px 30px rgba(0,0,0,0.35);
+}
+
+/* Collage */
+.collage {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+.collage img {
+  height: 120px;
+  object-fit: cover;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgm" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LOCK -->
+<div class="lock" id="lock">
+  <div class="lock-box">
+    <h2>🔐 For Anushka</h2>
+    <p>Enter the number that means love 💖</p>
+    <input type="password" id="pass">
+    <br>
+    <button onclick="unlock()">Unlock 🌹</button>
+  </div>
+</div>
+
+<!-- STAGE 1 -->
+<div class="section" id="stage1">
+  <h1>🌹 Happy Rose Day Anushka</h1>
+  <p>Do you know where my rose is? 🤍</p>
+  <button onclick="document.getElementById('rose').style.display='block'">Tap to see 🌹</button>
+  <div id="rose" style="display:none;margin-top:20px;">
+    <img src="her.jpg">
+  </div>
+  <button onclick="next(2)">Next ➜</button>
+</div>
+
+<!-- STAGE 2 -->
+<div class="section" id="stage2">
+  <h1>💌 Dear Anushka</h1>
+  <button onclick="typeLetter('l1', letter1)">Read Letter ✍️</button>
+  <div class="letter-box" id="l1">
+    <div class="letter"></div>
+  </div>
+  <button onclick="next(3)">Continue 💖</button>
+</div>
+
+<!-- STAGE 3 -->
+<div class="section" id="stage3">
+  <h1>🥺 I’m Sorry</h1>
+  <button onclick="typeLetter('l2', letter2)">Read Letter ✍️</button>
+  <div class="letter-box" id="l2">
+    <div class="letter"></div>
+  </div>
+  <button onclick="next(4)">Last One 💞</button>
+</div>
+
+<!-- STAGE 4 -->
+<div class="section" id="stage4">
+  <h1>📸 February & Us</h1>
+  <div class="collage">
+    <img src="her1.jpg">
+    <img src="me1.jpg">
+    <img src="her2.jpg">
+    <img src="me2.jpg">
+    <img src="her3.jpg">
+    <img src="me3.jpg">
+  </div>
+  <p style="margin-top:18px;">My rose will always be you 🌹</p>
+</div>
+
+<script>
+const letter1 = `Rose Day and your exams together… 🌸
+I just want you to know how proud I am of you.
+
+Trust yourself, stay calm,
+and give your best — always 💖
+
+And from my heart…
+Will you be my Valentine? 💍`;
+
+const letter2 = `I’m sorry for every stupid fight,
+every careless word,
+and every mistake from my side 💔
+
+Still… you are the best part of my life 🫶
+and my happiest place, honestly 😊`;
+
+function unlock() {
+  if (document.getElementById("pass").value === "143") {
+    document.getElementById("lock").style.display = "none";
+    document.getElementById("stage1").classList.add("active");
+    document.getElementById("bgm").play();
+  } else {
+    alert("Wrong password 💔");
+  }
+}
+
+function next(n) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById('stage' + n).classList.add('active');
+}
+
+function typeLetter(boxId, text) {
+  const box = document.getElementById(boxId);
+  const target = box.querySelector('.letter');
+  box.style.display = "block";
+  target.textContent = "";
+  let i = 0;
+  const typing = setInterval(() => {
+    target.textContent += text.charAt(i);
+    i++;
+    if (i >= text.length) clearInterval(typing);
+  }, 40);
+}
+
+/* Hearts animation */
+setInterval(() => {
+  const e = document.createElement("div");
+  e.className = "emoji";
+  e.style.left = Math.random() * 100 + "vw";
+  e.textContent = "❤️";
+  document.body.appendChild(e);
+  setTimeout(() => e.remove(), 9000);
+}, 800);
+</script>
+
+</body>
+</html>
